@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship Certificate</title>
+    <link rel="stylesheet" href="certificate.css">
+</head>
+<body>
+
+    <div class="certificate">
+        <div class="cert-inner">
+            <div class="cert-header">
+                <p class="cert-subtitle">This is to certify that</p>
+                <h1 class="cert-name">Shivam & Ishi</h1>
+                <p class="cert-subtitle">has officially completed</p>
+            </div>
+
+            <div class="cert-years">
+                <span class="big-number">4</span>
+                <span class="years-label">YEARS</span>
+            </div>
+
+            <div class="cert-body">
+                <p>of friendship, chaos, inside jokes, endless conversations, and memories that will last a lifetime.</p>
+            </div>
+
+            <div class="cert-footer">
+                <div class="signature">
+                    <p class="sig-line">Certified Friend</p>
+                    <p class="sig-name"> Shivam 💛</p>
+                </div>
+                <div class="seal">
+                    <span>★</span>
+                </div>
+                <div class="signature">
+                    <p class="sig-line">Date</p>
+                    <p class="sig-name" id="certDate"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-fill today's date
+        const dateEl = document.getElementById('certDate');
+        const today = new Date();
+        dateEl.textContent = today.toLocaleDateString('en-GB', {
+            day: 'numeric', month: 'short', year: 'numeric'
+        });
+    </script>
+</body>
+</html>

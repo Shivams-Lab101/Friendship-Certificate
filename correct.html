@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship Certificate</title>
+    <link rel="stylesheet" href="correct.css">
+</head>
+<body>
+   
+    <div class="question">
+        <h2>Do you know what this website is about? 👉👈🤭</h2>
+        <button id="what">What??</button>
+    </div>
+
+
+  <script>
+    const whatBtn = document.getElementById('what');
+
+whatBtn.addEventListener('click', () => {
+    const questionDiv = document.querySelector('.question');
+
+    // Replace the content with the certificate reveal
+    questionDiv.innerHTML = `
+        <h2>A Friendship Certificate 💌</h2>
+        <button id="certificateBtn">Open Certificate</button>
+    `;
+
+    // Wire up the new button
+    document.getElementById('certificateBtn').addEventListener('click', () => {
+        window.location.href = 'certificate.html';
+    });
+});
+  </script>
+</body>
+</html>

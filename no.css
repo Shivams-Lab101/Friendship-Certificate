@@ -1,0 +1,101 @@
+/* Base Styles */
+body {
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    /* min-height: 100vh; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Matching soft pastel gradient from the certificate */
+    /* background: linear-gradient(135deg, #ffe6f0 0%, #e6f0ff 100%);
+    color: #333;
+    box-sizing: border-box; */
+}
+
+/* Image Container */
+.mainimg {
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+    width: 100%;
+    padding-left: 15px;
+    padding-right: 15px;
+    box-sizing: border-box;
+}
+
+.mainimg img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    /* border-radius: 20px; */
+    /* box-shadow: 0 10px 30px rgba(65, 105, 225, 0.15); */
+}
+
+/* Text Section */
+.tell {
+    text-align: center;
+    padding: 30px 20px 10px;
+    max-width: 600px;
+}
+
+.tell h3 {
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    color: #1e90ff; /* Dodger Blue from the hoodie */
+    margin: 0 0 15px 0;
+    font-weight: 800;
+    text-shadow: 1px 1px 2px rgba(255, 182, 193, 0.5);
+}
+
+.tell p {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    color: #555;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Button */
+.btn {
+    margin-top: 30px;
+    padding: 15px 45px;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    background-color: #ff69b4; /* Hot Pink from the sweater */
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(255, 105, 180, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    background-color: #ff1493; /* Deeper pink on hover */
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(255, 105, 180, 0.6);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+}
+
+/* Responsive Adjustments for Mobile */
+@media (max-width: 480px) {
+    .mainimg {
+        padding-top: 30px;
+    }
+    
+    .tell {
+        padding-top: 20px;
+    }
+
+    .btn {
+        padding: 12px 35px;
+        font-size: 1.1rem;
+        width: 80%;
+    }
+}

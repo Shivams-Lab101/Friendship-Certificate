@@ -1,0 +1,239 @@
+/* Base styles & Responsive Body */
+body {
+    font-family: 'Fantasque Sans Mono', monospace;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* Images */
+.mainimg {
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.mainimg img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Text Content */
+.content {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px 20px;
+      font-size: clamp(1.4rem, 5vw, 2rem);
+    color: #1e90ff; /* Dodger Blue from the hoodie */
+    margin: 0 0 15px 0;
+    font-weight: 800;
+    text-shadow: 1px 1px 2px rgba(255, 182, 193, 0.5);
+}
+
+.content h2 {
+    font-size: clamp(1.2rem, 4vw, 1.8rem); /* Automatically scales font size */
+    line-height: 1.4;
+    margin: 0;
+    max-width: 800px;
+}
+
+/* Main Buttons */
+.questionbtn {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Allows buttons to stack on tiny screens */
+    gap: 20px;
+    padding: 30px 20px;
+}
+
+.questionbtn button {
+    padding: 14px 45px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 200px; /* Keeps them from getting too wide on mobile */
+}
+
+#yes {
+    background-color: #4caf50;
+    color: #fff;
+}
+
+#yes:hover {
+    background-color: #43a047;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(76, 175, 80, 0.4);
+}
+
+#yes:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.4);
+}
+
+#no {
+    background-color: #e53935;
+    color: #fff;
+}
+
+#no:hover {
+    background-color: #d32f2f;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(229, 57, 53, 0.4);
+}
+
+#no:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(229, 57, 53, 0.4);
+}
+
+/* Modal overlay */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px; /* Prevents modal from touching screen edges on mobile */
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+/* Modal box */
+.modal {
+    background: #fff;
+    padding: 35px 30px;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    width: 100%; /* Takes full width of the padded overlay */
+    max-width: 400px;
+    font-family: inherit;
+    animation: popIn 0.25s ease;
+    box-sizing: border-box;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal h3 {
+    margin: 0 0 20px;
+    font-size: 18px;
+    color: #333;
+    line-height: 1.4;
+}
+
+.modal input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    font-family: inherit;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.modal input:focus {
+    border-color: #4caf50;
+}
+
+.error-msg {
+    color: #e53935;
+    font-size: 13px;
+    min-height: 18px;
+    margin: 8px 0 0;
+}
+
+.modal-btns {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.modal-btns button {
+    flex: 1; /* Makes both buttons equal width in the modal */
+    padding: 12px 10px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#submitYears {
+    background-color: #4caf50;
+    color: #fff;
+}
+
+#submitYears:hover {
+    background-color: #43a047;
+}
+
+#cancelModal {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+#cancelModal:hover {
+    background-color: #d5d5d5;
+}
+
+/* Extra Small Screen Adjustments (Mobile Phones) */
+@media (max-width: 480px) {
+    .mainimg {
+        padding-top: 30px;
+    }
+
+    .questionbtn {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .questionbtn button {
+        max-width: 100%; /* Buttons stretch to full width on mobile */
+    }
+
+    .modal {
+        padding: 25px 20px;
+    }
+
+    .modal-btns {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .modal-btns button {
+        width: 100%;
+    }
+}

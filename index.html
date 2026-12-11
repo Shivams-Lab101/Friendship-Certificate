@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship Certificate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <div class="mainimg">
+    <img src="page1img.png" alt="Background Image" height="auto" width="300px">
+   </div>
+  <div class="content">
+    <h2>Do you know It's been how many years since we became friends? 👉👈🤭</h2>
+  </div>
+  <div class="questionbtn">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+
+  <!-- Popup modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h3>How many years have we been friends?👉👈🤭</h3>
+      <input type="number" id="yearsInput" placeholder="Enter number of years" min="1">
+      <p class="error-msg" id="errorMsg"></p>
+      <div class="modal-btns">
+        <button id="submitYears">Submit</button>
+        <button id="cancelModal">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+   
+
+  <script src="script.js"></script>
+</body>
+</html>
